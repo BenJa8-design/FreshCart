@@ -1,0 +1,6 @@
+{
+  "name": "FreshCart Grocery Marketplace",
+  "description": "A responsive e-commerce grocery marketplace with home, catalog, product details, and checkout screens.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

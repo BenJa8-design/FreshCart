@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>FreshCart - Freshness delivered to your door</title>
+  
+  <!-- Tailwind CSS CDN for instant styling in any hosting environment -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Fonts & Google Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  
+  <!-- Custom Design Tokens & Styles -->
+  <link rel="stylesheet" href="style.css">
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-container": "#003e55",
+            "tertiary": "#00668a",
+            "on-background": "#121c28",
+            "secondary-container": "#ffc329",
+            "on-surface-variant": "#3c4a42",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-fixed": "#6ffbbe",
+            "surface-dim": "#d1dbec",
+            "surface-bright": "#f8f9ff",
+            "surface-container": "#e5eeff",
+            "surface-tint": "#006c49",
+            "on-primary-fixed-variant": "#005236",
+            "tertiary-container": "#19aee8",
+            "on-tertiary-fixed-variant": "#004c69",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#27313e",
+            "secondary": "#795900",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#4edea3",
+            "primary-container": "#10b981",
+            "inverse-primary": "#4edea3",
+            "on-secondary-fixed-variant": "#5c4300",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#d9e3f4",
+            "on-primary-fixed": "#002113",
+            "on-tertiary-fixed": "#001e2c",
+            "surface-container-low": "#eef4ff",
+            "primary": "#006c49",
+            "surface": "#f8f9ff",
+            "surface-container-high": "#dfe9fa",
+            "background": "#f8f9ff",
+            "tertiary-fixed": "#c4e7ff",
+            "on-surface": "#121c28",
+            "on-secondary-container": "#6f5100",
+            "on-secondary-fixed": "#261a00",
+            "outline-variant": "#bbcabf",
+            "on-primary-container": "#00422b",
+            "secondary-fixed-dim": "#f9bd22",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "outline": "#6c7a71",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffdf9f",
+            "surface-container-highest": "#d9e3f4"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "gutter": "24px",
+            "stack-sm": "8px",
+            "stack-md": "16px",
+            "section-gap": "80px",
+            "stack-lg": "32px",
+            "margin-desktop": "48px",
+            "container-max": "1280px"
+          },
+          fontFamily: {
+            "body-md": ["Work Sans"],
+            "label-md": ["Work Sans"],
+            "headline-lg": ["Work Sans"],
+            "headline-md": ["Work Sans"],
+            "display-lg": ["Work Sans"],
+            "label-sm": ["Work Sans"],
+            "body-lg": ["Work Sans"]
+          },
+          fontSize: {
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+
+  <!-- TopNavBar -->
+  <header class="fixed top-0 w-full z-50 flex justify-center px-gutter py-4 max-w-container-max mx-auto shadow-md dark:bg-surface-container bg-surface-container-lowest dark:bg-surface-container-low transition-all duration-300">
+    <div class="w-full flex items-center justify-between">
+      <div class="flex items-center gap-8">
+        <a class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed flex items-center gap-2" href="index.html">
+          <span class="material-symbols-outlined fill text-primary">eco</span>
+          FreshCart
+        </a>
+        
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6">
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-medium" href="category.html">Groceries</a>
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-medium" href="category.html?type=seasonal">Seasonal</a>
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-medium" href="#deals">Deals</a>
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-medium" href="category.html?type=dietary">Dietary</a>
+          <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-medium" href="#freshpass">Rewards</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <!-- Search Bar -->
+        <div class="hidden md:flex relative items-center">
+          <input id="nav-search" class="w-64 pl-4 pr-10 py-2 rounded-full border border-outline-variant bg-surface focus:ring-2 focus:ring-primary focus:border-primary transition-shadow text-body-md outline-none" placeholder="Search products..." type="text">
+          <button class="absolute right-3 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-sm">search</span>
+          </button>
+        </div>
+
+        <!-- Trailing Actions -->
+        <button id="cart-btn" class="relative p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant rounded-full transition-transform active:scale-95" title="View Cart">
+          <span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+          <span class="cart-badge absolute -top-1 -right-1 bg-primary text-on-primary text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-surface-container-lowest">3</span>
+        </button>
+
+        <a href="checkout.html" class="p-2 text-primary dark:text-primary-fixed hover:bg-surface-variant rounded-full transition-transform active:scale-95" title="Checkout">
+          <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Layout Wrapper -->
+  <div class="flex-1 pt-24 md:pt-28 pb-section-gap flex">
+    
+    <!-- SideNavBar (Hidden on Mobile) -->
+    <aside class="hidden lg:flex flex-col fixed left-0 top-0 pt-20 bg-surface-container dark:bg-surface-container-high h-full w-64 shadow-sm z-40 border-r border-outline-variant/30">
+      <div class="p-6 border-b border-outline-variant">
+        <h2 class="font-headline-md text-headline-md text-primary font-bold">Shop by Category</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-1 text-sm">Explore our fresh selection</p>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 px-3 flex flex-col gap-2">
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary hover:translate-x-1 transition-transform font-medium" href="category.html">
+          <span class="material-symbols-outlined">category</span>
+          <span class="font-label-md text-label-md">All Products</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface hover:bg-surface-variant dark:hover:bg-inverse-surface hover:translate-x-1 transition-transform font-medium" href="category.html?filter=organic">
+          <span class="material-symbols-outlined text-primary">eco</span>
+          <span class="font-label-md text-label-md">Organic</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface hover:bg-surface-variant dark:hover:bg-inverse-surface hover:translate-x-1 transition-transform font-medium" href="category.html?filter=gluten-free">
+          <span class="material-symbols-outlined text-outline">fiber_manual_record</span>
+          <span class="font-label-md text-label-md">Gluten-Free</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface hover:bg-surface-variant dark:hover:bg-inverse-surface hover:translate-x-1 transition-transform font-medium" href="category.html?filter=vegan">
+          <span class="material-symbols-outlined text-tertiary">psychology_alt</span>
+          <span class="font-label-md text-label-md">Vegan</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface hover:bg-surface-variant dark:hover:bg-inverse-surface hover:translate-x-1 transition-transform font-medium" href="category.html?filter=dairy-free">
+          <span class="material-symbols-outlined text-secondary">egg_alt</span>
+          <span class="font-label-md text-label-md">Dairy-Free</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface hover:bg-surface-variant dark:hover:bg-inverse-surface hover:translate-x-1 transition-transform font-medium" href="category.html?filter=keto">
+          <span class="material-symbols-outlined text-outline">fitness_center</span>
+          <span class="font-label-md text-label-md">Keto</span>
+        </a>
+      </nav>
+
+      <div class="p-6 mt-auto border-t border-outline-variant">
+        <button data-freshpass-btn class="w-full bg-primary text-on-primary py-3 rounded-full font-label-md text-label-md hover:bg-surface-tint transition-colors shadow-sm font-semibold flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-sm">stars</span>
+          Join FreshPass
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="w-full lg:ml-64 px-gutter max-w-container-max mx-auto flex flex-col gap-12 md:gap-section-gap">
+      
+      <!-- Hero Banner -->
+      <section class="relative w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-lg group">
+        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" 
+             style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfuvU-zYhZpzaNRQZFhobh6_YGRu7xuXmGDb4eoxN_0yEIqnvXq73QtpweSzvkKzB4v3DbMwp9Gk0cLi-B93tY7-252B_Pdk55j5ZW9NYLkIbrJI3fEC7EIG-CxRxbDkzTI9WuMcOGd4SepSkJiQDwI4Cx7QM8mxgXimC1UdvpzhAI7CLJMnNHHFGXmrVpd74R9A722dkZvgJIghVivIKHQHVt4WL0Ho-92uzl-geYJ9h4aL9pFIDhJw')">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-on-background/85 via-on-background/60 to-transparent"></div>
+        <div class="relative h-full flex flex-col justify-center px-8 md:px-16 max-w-2xl text-on-primary">
+          <h1 class="font-display-lg text-display-lg text-white mb-4 leading-tight">Freshness delivered to your door.</h1>
+          <p class="font-body-lg text-body-lg text-surface-container mb-8">Shop locally sourced, premium quality groceries curated for your healthy lifestyle. Delivered same-day.</p>
+          <a href="category.html" class="bg-primary-container text-on-primary-container px-8 py-4 rounded-full font-label-md font-bold hover:bg-primary-fixed transition-colors w-max shadow-md flex items-center gap-2">
+            <span>Start Shopping</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Category Scroller (Shop by Aisle) -->
+      <section>
+        <div class="flex justify-between items-end mb-6">
+          <h2 class="font-headline-lg text-headline-lg text-on-background font-bold">Shop by Aisle</h2>
+        </div>
+        <div class="flex gap-6 overflow-x-auto hide-scrollbar pb-4 -mx-gutter px-gutter md:mx-0 md:px-0">
+          
+          <!-- Fruits -->
+          <a class="flex flex-col items-center gap-3 min-w-[120px] group cursor-pointer" href="category.html?aisle=fruits">
+            <div class="w-24 h-24 rounded-full overflow-hidden shadow-md group-hover:shadow-lg transition-shadow relative ring-2 ring-transparent group-hover:ring-primary">
+              <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" 
+                   style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbMoLXvluAnl2rGF1qfEKvpE571Auz-F_PsL5jCjYzFHB7ElobxnviwhcbFV2lZ4iGAVlHiR_aQy5M-YC0z-MJSGjwMkZc_ZjF9y6ucgit5Ot_EzH6aLrOd8UdL4IlyqTllvZQKXmywSIsGNdVLVcUYyFJwsaFYVlSbp4Zk7cpelUvF2TUwBl-vnwF1HgVJ0eiQDmxNr8uxPSosAF3zEXr6556i0dUSRJwcXbPb53dLoG48BUzSglcPQ')">
+              </div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Fruits</span>
+          </a>
+
+          <!-- Vegetables -->
+          <a class="flex flex-col items-center gap-3 min-w-[120px] group cursor-pointer" href="category.html?aisle=vegetables">
+            <div class="w-24 h-24 rounded-full overflow-hidden shadow-md group-hover:shadow-lg transition-shadow relative ring-2 ring-transparent group-hover:ring-primary">
+              <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" 
+                   style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAVSgg61T_y4AMXysSnaHk--y_zPyCvKzsuEg87PYsS8wDF285yBuWVZ9khUbasCN49QRy3ZN5HK0ZZ_OPx7yDJWsSMz8nq6rACKD5QI1OheiVun2SUSTL6yd9LmjyLKiAKtpFa0E-CW4QHhIg2S5sD4DQHr-IlxdyKG0fh0gVoVdVoJ8m4i5Yc_zAEIlI0M27845L5nGqhY8PxXhcAu8-MRKmzlpQofFBNp_JwBzuNmBZ2jgDShHqaUA')">
+              </div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Vegetables</span>
+          </a>
+
+          <!-- Dairy -->
+          <a class="flex flex-col items-center gap-3 min-w-[120px] group cursor-pointer" href="category.html?aisle=dairy">
+            <div class="w-24 h-24 rounded-full overflow-hidden shadow-md group-hover:shadow-lg transition-shadow relative ring-2 ring-transparent group-hover:ring-primary">
+              <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" 
+                   style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD2DR0XOXOqlKThUXrmlHadTFkv337avQnWnqvG1mxtmgC12kN5WfMmycyEZiHtCd0xbaDquSI6Y9mxzcCk_faF_1JWRN3Lp0_akh8iU3QK2CKcTox9mOo5UVklc3JN_iGVyYRKbnvXkcZVWZo4N7s1QXc3fMH0PjKnEE-ToV3ZVsp8E3j4JP9kADQ1hVlcUpB6LPiHxIGFXDBT2XXniYjJCxAJWE9_3ysI6U7VpEzj31Y6DK8Gk8JYpw')">
+              </div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Dairy</span>
+          </a>
+
+          <!-- Bakery -->
+          <a class="flex flex-col items-center gap-3 min-w-[120px] group cursor-pointer" href="category.html?aisle=bakery">
+            <div class="w-24 h-24 rounded-full overflow-hidden shadow-md group-hover:shadow-lg transition-shadow relative ring-2 ring-transparent group-hover:ring-primary">
+              <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" 
+                   style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA2XNNoU4yvmaoF1FGigfT4xkRVaYLfaDVhIOow74MiGe7v3LX4AnmQ1QiJQQHJBNQkmU7ItDT047ktZ5lm0uhlNoc0Vhuu79CpdlEVVonX0pyH6WORgPy2JvSZCKXxD3b0NaGlJp3lS5GVk-Rp5MVUWtQFLivN4_AT0Zrbo2R8goc_CNOs-RY7CrIIBSSfmu_cZIxK9EXhg5Ek37-hpMob_N5zTPEacNoo7_GC3ao4vrBjxicRb7eTHQ')">
+              </div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Bakery</span>
+          </a>
+
+          <!-- Meat -->
+          <a class="flex flex-col items-center gap-3 min-w-[120px] group cursor-pointer" href="category.html?aisle=meat">
+            <div class="w-24 h-24 rounded-full overflow-hidden shadow-md group-hover:shadow-lg transition-shadow relative ring-2 ring-transparent group-hover:ring-primary">
+              <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" 
+                   style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBP0uuAvBVTAAkjP2rEszrjs-sgaeAm5rj9uFt9ZUqV4qiQxipBfOkH3CLNX71Vj8SXjOpy7MSOX-xpFSDEEziglWMMiExPTy3lXzYVJylu6N42__m0cuRYn5mlk01of2MLZTZU6RxBC95hZ7qMPzlpZmOBow9fHEm_FVVqzhcsJ_yO6Ax5V9PFlYTLmH6CEWMeCsMDkeQMIj8py9_Yl9xcXpaBd-hKYjKKoOdsCWKaoTYASbbUJCyf-g')">
+              </div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Meat</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Weekly Deals Grid -->
+      <section id="deals">
+        <div class="flex justify-between items-end mb-8">
+          <div>
+            <h2 class="font-headline-lg text-headline-lg text-on-background font-bold">Weekly Deals</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1">Don't miss out on these fresh savings.</p>
+          </div>
+          <a class="text-primary font-label-md text-label-md font-semibold hover:underline flex items-center gap-1" href="category.html">
+            View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          
+          <!-- Product Card 1: Bananas -->
+          <div class="bg-surface-container-lowest rounded-2xl shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_0_rgba(0,0,0,0.1)] transition-all duration-300 overflow-hidden flex flex-col group border border-outline-variant/30">
+            <a href="product.html" class="relative h-48 overflow-hidden bg-surface-container-low p-4 flex items-center justify-center cursor-pointer">
+              <div class="absolute top-3 left-3 bg-error text-on-error px-2.5 py-1 rounded-md font-label-sm text-label-sm font-bold z-10">-20%</div>
+              <img class="object-contain h-full w-full group-hover:scale-105 transition-transform duration-500" 
+                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDpkdMyjsLo3aNWICp1H9nnyFF6qqty_yS2MATOimIg50bNg-AGibTwl-ng5n81rHjHW7tjVIAnPgsTWMRtWuBghnIRIe72hkRcSUZGtBQd5Ypxrm7CbQNWGJOLkmqHyuqbqy_963vTIACKvSA-eEo3Zq-m7e2_1dPDJC-xUSrwLvincNFeHFmGBfWVcUnH0H0Ejg6bn-v_gK3Z91yvs3B-kmFxy6G-4HwmEHgDGGzvk0-D_tme8xxmA" 
+                   alt="Organic Fair Trade Bananas">
+            </a>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider">Organic</span>
+              </div>
+              <a href="product.html" class="font-headline-md text-base font-semibold text-on-surface mb-1 hover:text-primary transition-colors line-clamp-2">Organic Fair Trade Bananas</a>
+              <p class="font-body-md text-sm text-on-surface-variant mb-4 flex-1">1 lb bunch</p>
+              <div class="flex items-end justify-between mt-auto">
+                <div>
+                  <span class="text-on-surface-variant line-through text-sm mr-2">$2.99</span>
+                  <span class="font-headline-md text-primary font-bold text-lg">$2.39</span>
+                </div>
+                <button onclick="window.cartManager.addItem('bananas', 1)" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-surface-tint transition-colors shadow-sm active:scale-95" title="Add to cart">
+                  <span class="material-symbols-outlined">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 2: Eggs -->
+          <div class="bg-surface-container-lowest rounded-2xl shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_0_rgba(0,0,0,0.1)] transition-all duration-300 overflow-hidden flex flex-col group border border-outline-variant/30">
+            <a href="product.html" class="relative h-48 overflow-hidden bg-surface-container-low p-4 flex items-center justify-center cursor-pointer">
+              <div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-md font-label-sm text-label-sm font-bold z-10">BOGO</div>
+              <img class="object-contain h-full w-full group-hover:scale-105 transition-transform duration-500" 
+                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMuQS7e_xCxdAC7_tuDoovHlCDZP9KvgCKOH3AKU3A7a0GGfSwFOZoDf3p1AfrTKTDMvRLO2BHFtXcc92M-YaShtFyTmmTL4-ltJmpS-uZNOx51mdSsu25MFbl8SLsu-7O6hvL3VC7udltbUmC9vYe6yiRx1bhadF4-yVCkj2BLk3gUGghwVp7JZxdekGI1HTVe_gCu5tM7lqNZ0lHJpkj8oslN_z9QXKYEnoNwecO5I5t2ntzfF6cgA" 
+                   alt="Pasture-Raised Brown Eggs">
+            </a>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider">Local</span>
+              </div>
+              <a href="product.html" class="font-headline-md text-base font-semibold text-on-surface mb-1 hover:text-primary transition-colors line-clamp-2">Pasture-Raised Brown Eggs</a>
+              <p class="font-body-md text-sm text-on-surface-variant mb-4 flex-1">1 Dozen</p>
+              <div class="flex items-end justify-between mt-auto">
+                <div>
+                  <span class="font-headline-md text-primary font-bold text-lg">$5.49</span>
+                </div>
+                <button onclick="window.cartManager.addItem('eggs', 1)" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-surface-tint transition-colors shadow-sm active:scale-95" title="Add to cart">
+                  <span class="material-symbols-outlined">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 3: Asparagus -->
+          <div class="bg-surface-container-lowest rounded-2xl shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_0_rgba(0,0,0,0.1)] transition-all duration-300 overflow-hidden flex flex-col group border border-outline-variant/30">
+            <a href="product.html" class="relative h-48 overflow-hidden bg-surface-container-low p-4 flex items-center justify-center cursor-pointer">
+              <img class="object-contain h-full w-full group-hover:scale-105 transition-transform duration-500" 
+                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8tQcu21o2XfCarr994o0HJaP1oOhEQ5lzIFCCjBD01K6eTgcPzdhJe9pk9Mh4uIaMuqt7x-1PJh7Cfl7WPIqmDFpEhPxuREaCe51mFhxXayoxMoz0pTd4Rq3bVzf6nfbJyZsa7kHB7V8fn18WHh5wiamiKoRn9NeCuL6-04gZvK8lnf5f2zNPfJNYrFlUzxcxr_sY-RDHZ-omRnRG7L7fBE9sCJf3od3Egba66Pq7BFQCFgMI-6qsSA" 
+                   alt="Fresh Spring Asparagus">
+            </a>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider">Seasonal</span>
+              </div>
+              <a href="product.html" class="font-headline-md text-base font-semibold text-on-surface mb-1 hover:text-primary transition-colors line-clamp-2">Fresh Spring Asparagus</a>
+              <p class="font-body-md text-sm text-on-surface-variant mb-4 flex-1">1 Bunch (Approx. 1 lb)</p>
+              <div class="flex items-end justify-between mt-auto">
+                <div>
+                  <span class="text-on-surface-variant line-through text-sm mr-2">$4.99</span>
+                  <span class="font-headline-md text-primary font-bold text-lg">$3.99</span>
+                </div>
+                <button onclick="window.cartManager.addItem('asparagus', 1)" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-surface-tint transition-colors shadow-sm active:scale-95" title="Add to cart">
+                  <span class="material-symbols-outlined">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 4: Strawberries -->
+          <div class="bg-surface-container-lowest rounded-2xl shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_0_rgba(0,0,0,0.1)] transition-all duration-300 overflow-hidden flex flex-col group border border-outline-variant/30">
+            <a href="product.html" class="relative h-48 overflow-hidden bg-surface-container-low p-4 flex items-center justify-center cursor-pointer">
+              <img class="object-contain h-full w-full group-hover:scale-105 transition-transform duration-500" 
+                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeFkzG-p7A2LOPe36A4YljMWUcOE4z-WUwYPMe-AoOz4Uoick5-tf05cDsA28SBGv43ENa1kiDsE6-s8ZY_G94hij9Gw07eK5hrv5kfkY8ifDEep-Luwf3J0ilPuAfbJSm3nFCD89HIFI56EePruRZU3tVPQXvhg6YOoeGcalxTExS7wo5a-D2bIp072LaKh_vnNqi5Omn9zRQ3zTBCmtNNcz8XVT4aJyNR22lbCbflHtMLim2WImEWA" 
+                   alt="Organic Sweet Strawberries">
+            </a>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider">Organic</span>
+              </div>
+              <a href="product.html" class="font-headline-md text-base font-semibold text-on-surface mb-1 hover:text-primary transition-colors line-clamp-2">Organic Sweet Strawberries</a>
+              <p class="font-body-md text-sm text-on-surface-variant mb-4 flex-1">16 oz</p>
+              <div class="flex items-end justify-between mt-auto">
+                <div>
+                  <span class="font-headline-md text-primary font-bold text-lg">$4.99</span>
+                </div>
+                <button onclick="window.cartManager.addItem('strawberries', 1)" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-surface-tint transition-colors shadow-sm active:scale-95" title="Add to cart">
+                  <span class="material-symbols-outlined">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FreshPass Promo Section -->
+      <section id="freshpass" class="bg-tertiary-container rounded-3xl overflow-hidden shadow-md">
+        <div class="flex flex-col md:flex-row items-stretch">
+          <div class="p-8 md:p-12 md:w-1/2 flex flex-col justify-center">
+            <div class="inline-flex items-center gap-2 bg-on-tertiary-container text-tertiary-container px-3.5 py-1.5 rounded-full font-label-sm text-xs font-bold mb-6 w-max shadow-sm">
+              <span class="material-symbols-outlined text-sm fill">stars</span> Membership
+            </div>
+            <h2 class="font-display-lg text-headline-lg md:text-3xl lg:text-4xl text-on-tertiary-container mb-4 font-bold leading-tight">Unlock Free Delivery with FreshPass</h2>
+            <p class="font-body-lg text-body-lg text-on-tertiary-container/90 mb-8">Get unlimited free delivery on orders over $35, exclusive weekly discounts, and earn double reward points.</p>
+            <div class="flex flex-wrap gap-4">
+              <button data-freshpass-btn class="bg-on-tertiary-container text-white px-7 py-3.5 rounded-full font-label-md text-sm font-semibold hover:bg-on-tertiary-fixed-variant transition-colors shadow-sm">
+                Start 30-Day Free Trial
+              </button>
+              <a href="category.html" class="bg-transparent border-2 border-on-tertiary-container text-on-tertiary-container px-7 py-3.5 rounded-full font-label-md text-sm font-semibold hover:bg-on-tertiary-container/10 transition-colors">
+                Learn More
+              </a>
+            </div>
+          </div>
+          <div class="w-full md:w-1/2 h-64 md:h-auto min-h-[320px] relative">
+            <div class="absolute inset-0 bg-cover bg-center" 
+                 style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBkoMiz1dr6p8fRu1tpkONixkGyquGyPdAeHsX4K5ISNlP1HftvxYoqjaABB_n3NPfUIgW6tfUrGCkGrQQi-J23DzqTzDA7Z1Kxlz813uQsMwsQ36PH9k2hjn_B3ntto8qQBsmwbXSOvqehjcR2G8qq0IHmi9jRbEcgETLLch7HZ3DeLF0T24zq27NnbDVgJZoAlhs0-Lfm9ZBpPLzUWNjbKz1qzrgMYytbQC54ARss68dAy4vPlI-T6g')">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full py-12 px-gutter flex flex-col md:flex-row justify-between max-w-container-max mx-auto border-t border-outline-variant/40 bg-surface-container-low dark:bg-surface-container-lowest mt-auto">
+    <div class="mb-8 md:mb-0">
+      <h3 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed mb-2 flex items-center gap-2">
+        <span class="material-symbols-outlined fill text-primary">eco</span> FreshCart
+      </h3>
+      <p class="font-body-md text-body-md text-on-surface-variant text-sm max-w-xs">Your trusted local marketplace for the freshest groceries delivered straight to your door.</p>
+    </div>
+    <nav class="flex flex-wrap gap-6 md:gap-8 items-center">
+      <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">About Us</a>
+      <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Customer Support</a>
+      <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Privacy Policy</a>
+      <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Shipping Info</a>
+      <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Careers</a>
+      <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Newsletter</a>
+    </nav>
+  </footer>
+
+  <!-- Shared App JS -->
+  <script src="app.js"></script>
+</body>
+</html>

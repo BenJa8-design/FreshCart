@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>FreshCart - Secure Checkout</title>
+  
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-container": "#003e55",
+            "tertiary": "#00668a",
+            "on-background": "#121c28",
+            "secondary-container": "#ffc329",
+            "on-surface-variant": "#3c4a42",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-fixed": "#6ffbbe",
+            "surface-dim": "#d1dbec",
+            "surface-bright": "#f8f9ff",
+            "surface-container": "#e5eeff",
+            "surface-tint": "#006c49",
+            "on-primary-fixed-variant": "#005236",
+            "tertiary-container": "#19aee8",
+            "on-tertiary-fixed-variant": "#004c69",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#27313e",
+            "secondary": "#795900",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#4edea3",
+            "primary-container": "#10b981",
+            "inverse-primary": "#4edea3",
+            "on-secondary-fixed-variant": "#5c4300",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#d9e3f4",
+            "on-primary-fixed": "#002113",
+            "on-tertiary-fixed": "#001e2c",
+            "surface-container-low": "#eef4ff",
+            "primary": "#006c49",
+            "surface": "#f8f9ff",
+            "surface-container-high": "#dfe9fa",
+            "background": "#f8f9ff",
+            "tertiary-fixed": "#c4e7ff",
+            "on-surface": "#121c28",
+            "on-secondary-container": "#6f5100",
+            "on-secondary-fixed": "#261a00",
+            "outline-variant": "#bbcabf",
+            "on-primary-container": "#00422b",
+            "secondary-fixed-dim": "#f9bd22",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "outline": "#6c7a71",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffdf9f",
+            "surface-container-highest": "#d9e3f4"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "gutter": "24px",
+            "stack-sm": "8px",
+            "stack-md": "16px",
+            "section-gap": "80px",
+            "stack-lg": "32px",
+            "margin-desktop": "48px",
+            "container-max": "1280px"
+          },
+          fontFamily: {
+            "body-md": ["Work Sans"],
+            "label-md": ["Work Sans"],
+            "headline-lg": ["Work Sans"],
+            "headline-md": ["Work Sans"],
+            "display-lg": ["Work Sans"],
+            "label-sm": ["Work Sans"],
+            "body-lg": ["Work Sans"]
+          },
+          fontSize: {
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pt-[72px]">
+
+  <!-- TopNavBar (Focused Transactional Header) -->
+  <header class="fixed top-0 w-full z-50 flex justify-center px-gutter py-4 max-w-container-max mx-auto bg-surface-container-lowest shadow-md border-b border-surface-variant transition-all duration-300">
+    <div class="flex items-center justify-between w-full">
+      <a class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2 hover:scale-95 transition-transform" href="index.html">
+        <span class="material-symbols-outlined filled text-[28px] text-primary">shopping_basket</span>
+        DEU'S Mart
+      </a>
+      <div class="flex items-center gap-2 text-on-surface-variant font-medium text-sm">
+        <span class="hidden sm:inline">Secure Checkout</span>
+        <span class="material-symbols-outlined text-primary text-base">lock</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Checkout Grid Container -->
+  <main class="flex-grow w-full max-w-container-max mx-auto px-gutter py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <!-- Main Content Area (Spans 8 cols) -->
+    <div class="lg:col-span-8 flex flex-col gap-6">
+      
+      <!-- Progress Stepper -->
+      <nav aria-label="Progress" class="mb-4">
+        <ol class="flex items-center" role="list">
+          
+          <!-- Step 1: Cart (Completed) -->
+          <li class="relative pr-8 sm:pr-20">
+            <div aria-hidden="true" class="absolute inset-0 flex items-center">
+              <div class="h-0.5 w-full bg-primary"></div>
+            </div>
+            <a class="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary hover:bg-primary/90 transition-colors" href="index.html">
+              <span class="material-symbols-outlined text-on-primary text-sm font-bold">check</span>
+              <span class="sr-only">Cart</span>
+            </a>
+            <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-sm text-xs text-primary font-medium whitespace-nowrap">Cart</span>
+          </li>
+
+          <!-- Step 2: Shipping (Active) -->
+          <li class="relative pr-8 sm:pr-20">
+            <div aria-hidden="true" class="absolute inset-0 flex items-center">
+              <div class="h-0.5 w-full bg-surface-variant"></div>
+            </div>
+            <a class="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary ring-4 ring-surface-container-lowest" href="#">
+              <span class="font-label-md text-xs text-on-primary font-bold">2</span>
+              <span class="sr-only">Shipping</span>
+            </a>
+            <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-sm text-xs text-primary font-bold whitespace-nowrap">Shipping</span>
+          </li>
+
+          <!-- Step 3: Payment (Upcoming) -->
+          <li class="relative pr-8 sm:pr-20">
+            <div aria-hidden="true" class="absolute inset-0 flex items-center">
+              <div class="h-0.5 w-full bg-surface-variant"></div>
+            </div>
+            <a class="relative flex h-8 w-8 items-center justify-center rounded-full bg-surface-variant hover:bg-surface-dim transition-colors" href="#">
+              <span class="font-label-md text-xs text-on-surface-variant font-medium">3</span>
+              <span class="sr-only">Payment</span>
+            </a>
+            <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-sm text-xs text-on-surface-variant whitespace-nowrap">Payment</span>
+          </li>
+
+          <!-- Step 4: Review (Upcoming) -->
+          <li class="relative">
+            <a class="relative flex h-8 w-8 items-center justify-center rounded-full bg-surface-variant hover:bg-surface-dim transition-colors" href="#">
+              <span class="font-label-md text-xs text-on-surface-variant font-medium">4</span>
+              <span class="sr-only">Review</span>
+            </a>
+            <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-sm text-xs text-on-surface-variant whitespace-nowrap">Review</span>
+          </li>
+
+        </ol>
+      </nav>
+
+      <h1 class="font-headline-lg text-3xl font-bold text-on-background mt-4">Shipping Details</h1>
+
+      <!-- Section 1: Delivery Address -->
+      <section class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] border border-outline-variant/30 flex flex-col gap-4">
+        <h2 class="font-headline-md text-xl font-bold text-on-background flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">local_shipping</span> Delivery Address
+        </h2>
+
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+          <div class="md:col-span-2">
+            <label class="block font-label-md text-xs font-semibold text-on-surface-variant mb-1.5" for="address">Street Address</label>
+            <input class="w-full bg-surface rounded-xl border border-outline-variant px-4 py-3 font-body-md text-sm text-on-background placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" 
+                   id="address" name="address" value="123 Fresh Lane, Apt 4B" placeholder="123 Fresh Lane, Apt 4B" type="text">
+          </div>
+
+          <div>
+            <label class="block font-label-md text-xs font-semibold text-on-surface-variant mb-1.5" for="city">City</label>
+            <input class="w-full bg-surface rounded-xl border border-outline-variant px-4 py-3 font-body-md text-sm text-on-background placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" 
+                   id="city" name="city" value="Seattle" placeholder="Seattle" type="text">
+          </div>
+
+          <div>
+            <label class="block font-label-md text-xs font-semibold text-on-surface-variant mb-1.5" for="zip">ZIP Code</label>
+            <input class="w-full bg-surface rounded-xl border border-outline-variant px-4 py-3 font-body-md text-sm text-on-background placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" 
+                   id="zip" name="zip" value="98101" placeholder="98101" type="text">
+          </div>
+
+          <div class="md:col-span-2 mt-1">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary accent-primary" type="checkbox" checked>
+              <span class="font-body-md text-sm text-on-surface">Save this address for future orders</span>
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <!-- Section 2: Delivery Time Slots -->
+      <section class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] border border-outline-variant/30 flex flex-col gap-4">
+        <h2 class="font-headline-md text-xl font-bold text-on-background flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">schedule</span> Delivery Time
+        </h2>
+        <p class="font-body-md text-on-surface-variant text-sm">Select a convenient 2-hour window for today.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-2">
+          <!-- Slot 1 (Default Selected) -->
+          <div class="timeslot-card relative cursor-pointer rounded-2xl border-2 border-primary bg-primary/5 p-4 flex flex-col items-center justify-center text-center transition-all hover:shadow-sm">
+            <span class="font-label-md text-xs font-semibold text-primary mb-1">Today</span>
+            <span class="font-headline-md text-lg text-primary font-bold">2pm - 4pm</span>
+            <span class="slot-check absolute top-2 right-2 material-symbols-outlined text-primary filled text-lg">check_circle</span>
+          </div>
+
+          <!-- Slot 2 -->
+          <div class="timeslot-card relative cursor-pointer rounded-2xl border border-outline-variant bg-surface hover:border-primary/50 hover:bg-surface-container-low p-4 flex flex-col items-center justify-center text-center transition-all">
+            <span class="font-label-md text-xs font-semibold text-on-surface-variant mb-1">Today</span>
+            <span class="font-headline-md text-lg text-on-background font-semibold">4pm - 6pm</span>
+          </div>
+
+          <!-- Slot 3 -->
+          <div class="timeslot-card relative cursor-pointer rounded-2xl border border-outline-variant bg-surface hover:border-primary/50 hover:bg-surface-container-low p-4 flex flex-col items-center justify-center text-center transition-all">
+            <span class="font-label-md text-xs font-semibold text-on-surface-variant mb-1">Today</span>
+            <span class="font-headline-md text-lg text-on-background font-semibold">6pm - 8pm</span>
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 rounded-xl bg-surface-container-low flex gap-3 items-start border border-surface-container-high">
+          <span class="material-symbols-outlined text-tertiary text-lg mt-0.5">info</span>
+          <p class="font-body-md text-on-surface-variant text-xs leading-relaxed">
+            Delivery times are estimates. Our drivers will text you when they are 15 minutes away.
+          </p>
+        </div>
+      </section>
+
+      <!-- Action Navigation Buttons -->
+      <div class="flex justify-between items-center mt-4">
+        <a class="font-label-md text-sm text-on-surface-variant hover:text-primary flex items-center gap-1.5 transition-colors font-medium" href="index.html">
+          <span class="material-symbols-outlined text-base">arrow_back</span> Return to Cart
+        </a>
+        <button id="continue-payment-btn" class="bg-primary text-on-primary font-label-md text-sm font-semibold px-8 py-3.5 rounded-full hover:bg-on-primary-fixed-variant transition-colors shadow-sm hover:shadow-md flex items-center gap-2 active:scale-98">
+          <span>Continue to Payment</span>
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Order Summary Sidebar (Spans 4 cols) -->
+    <aside class="lg:col-span-4 h-fit sticky top-[96px]">
+      <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-[0_8px_30px_0_rgba(0,0,0,0.04)] border border-outline-variant/30 flex flex-col">
+        <h3 class="font-headline-md text-xl font-bold text-on-background border-b border-surface-variant pb-4 mb-6">Order Summary</h3>
+
+        <!-- Items List -->
+        <div id="checkout-items-list" class="flex flex-col gap-4 mb-6 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+          
+          <!-- Item 1: Avocado -->
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-xl bg-surface-variant overflow-hidden flex-shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzpEhXmESngHM8KZrivJifI6kEHsZVV0DyjpAwjrS18gPckuPqPr5GcBNg88ppD7YLFRi3rhxK008eJAU23wi2FTti_P2CqsSevuL6QvBaPlNdCeaJGR02ftRlf7HHa3an6A29sA0orGTvSaYmCoRSglPXMpI67xiKX5BSqrxWWEPw7Oj6RXeyynx6NAxNea9kYGOY5elPyb3PpOsEognWGEU0t1NKaKpqkZ0qO0WFdKiM_ohJZpo7RQ" 
+                   alt="Organic Avocado" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-grow min-w-0">
+              <h4 class="font-label-md text-sm font-semibold text-on-background line-clamp-1">Organic Hass Avocados</h4>
+              <p class="font-body-md text-xs text-on-surface-variant">Qty: 4</p>
+            </div>
+            <span class="font-label-md text-sm text-on-background whitespace-nowrap font-medium">$6.00</span>
+          </div>
+
+          <!-- Item 2: Sourdough -->
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-xl bg-surface-variant overflow-hidden flex-shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC9dpbHHMDKLGaO62ZW6J9MuQFIHcpH_oWHq9Cclhb-qFBZ7rt7b1uFGL7fuwTs-MP-TsInt4waIfOncbZwxqVN8bo4lQkW7buFbp6upwNm1reKKszAMC-2WKjU6ifZsYbXNaoLlhBylRmIBg2_UuSiB1wgQz9BYMfWn9s1c4rQeouOKPLRBmSomvqsRXfYqnYaIrAhirg6wZ9QQ1X1O6TB1f5ZFjj0oXSxDA00P2vbvkTE8cNkbv8cA" 
+                   alt="Sourdough Bread" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-grow min-w-0">
+              <h4 class="font-label-md text-sm font-semibold text-on-background line-clamp-1">Artisan Sourdough Loaf</h4>
+              <p class="font-body-md text-xs text-on-surface-variant">Qty: 1</p>
+            </div>
+            <span class="font-label-md text-sm text-on-background whitespace-nowrap font-medium">$5.50</span>
+          </div>
+
+          <!-- Item 3: Tomatoes -->
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-xl bg-surface-variant overflow-hidden flex-shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDemZvqEOE_Mu2CAnmJpEUBIqkiLkw2-eqM5yV551QwdkY3_c9AW11bc9AiXYrcEi7ITzJP8WCrNGs2o1qnvqdYQ2GhI2m-oMiI6sMJ9LnP-FwmAXtOO5IiFVPQoVNRyQ5UeN9ex4ktVZ8iN4oXy9SrVXbuJ_jCQPXUE7J5jP8vJAbmOlYzbEuxc9vUEYr0ZjJjpDLrSdM9kGRNadQHYvzi7aqScKxD2q5IjbH4Gv0lj79iLiPGqnlSYA" 
+                   alt="Cherry Tomatoes" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-grow min-w-0">
+              <h4 class="font-label-md text-sm font-semibold text-on-background line-clamp-1">Sweet Cherry Tomatoes</h4>
+              <p class="font-body-md text-xs text-on-surface-variant">Qty: 2</p>
+            </div>
+            <span class="font-label-md text-sm text-on-background whitespace-nowrap font-medium">$7.98</span>
+          </div>
+
+        </div>
+
+        <!-- Totals Breakdown -->
+        <div class="flex flex-col gap-2.5 pt-4 border-t border-surface-variant text-sm">
+          <div class="flex justify-between text-on-surface-variant">
+            <span>Subtotal</span>
+            <span id="checkout-subtotal" class="font-medium text-on-surface">$19.48</span>
+          </div>
+          <div class="flex justify-between text-on-surface-variant">
+            <span>Delivery Fee</span>
+            <span>$4.99</span>
+          </div>
+          <div class="flex justify-between text-primary font-medium">
+            <span>FreshPass Discount</span>
+            <span>-$4.99</span>
+          </div>
+          <div class="flex justify-between text-on-surface-variant">
+            <span>Taxes</span>
+            <span>$1.85</span>
+          </div>
+          <div class="flex justify-between items-center mt-3 pt-3 border-t border-surface-variant">
+            <span class="font-headline-md text-xl font-bold text-on-background">Total</span>
+            <span id="checkout-total" class="font-headline-lg text-2xl font-bold text-primary">$21.33</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Security Badge -->
+      <div class="mt-4 flex items-center justify-center gap-2 text-on-surface-variant/80 text-xs">
+        <span class="material-symbols-outlined text-sm text-primary">verified_user</span>
+        <span>Secure 256-bit SSL Encryption</span>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Simplified Transactional Footer -->
+  <footer class="w-full py-8 px-gutter border-t border-outline-variant/40 bg-surface-container-lowest mt-12 flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto text-on-surface-variant text-xs gap-4">
+    <p>© 2024 DEU'S Mart Marketplace. All rights reserved.</p>
+    <div class="flex gap-6">
+      <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+      <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>FreshCart - Organic Honeycrisp Apples</title>
+  
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-container": "#003e55",
+            "tertiary": "#00668a",
+            "on-background": "#121c28",
+            "secondary-container": "#ffc329",
+            "on-surface-variant": "#3c4a42",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-fixed": "#6ffbbe",
+            "surface-dim": "#d1dbec",
+            "surface-bright": "#f8f9ff",
+            "surface-container": "#e5eeff",
+            "surface-tint": "#006c49",
+            "on-primary-fixed-variant": "#005236",
+            "tertiary-container": "#19aee8",
+            "on-tertiary-fixed-variant": "#004c69",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#27313e",
+            "secondary": "#795900",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#4edea3",
+            "primary-container": "#10b981",
+            "inverse-primary": "#4edea3",
+            "on-secondary-fixed-variant": "#5c4300",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#d9e3f4",
+            "on-primary-fixed": "#002113",
+            "on-tertiary-fixed": "#001e2c",
+            "surface-container-low": "#eef4ff",
+            "primary": "#006c49",
+            "surface": "#f8f9ff",
+            "surface-container-high": "#dfe9fa",
+            "background": "#f8f9ff",
+            "tertiary-fixed": "#c4e7ff",
+            "on-surface": "#121c28",
+            "on-secondary-container": "#6f5100",
+            "on-secondary-fixed": "#261a00",
+            "outline-variant": "#bbcabf",
+            "on-primary-container": "#00422b",
+            "secondary-fixed-dim": "#f9bd22",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "outline": "#6c7a71",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffdf9f",
+            "surface-container-highest": "#d9e3f4"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "gutter": "24px",
+            "stack-sm": "8px",
+            "stack-md": "16px",
+            "section-gap": "80px",
+            "stack-lg": "32px",
+            "margin-desktop": "48px",
+            "container-max": "1280px"
+          },
+          fontFamily: {
+            "body-md": ["Work Sans"],
+            "label-md": ["Work Sans"],
+            "headline-lg": ["Work Sans"],
+            "headline-md": ["Work Sans"],
+            "display-lg": ["Work Sans"],
+            "label-sm": ["Work Sans"],
+            "body-lg": ["Work Sans"]
+          },
+          fontSize: {
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pt-[88px] lg:pt-[96px]">
+
+  <!-- TopNavBar -->
+  <nav class="fixed top-0 w-full z-50 flex justify-center px-gutter py-4 max-w-container-max mx-auto left-0 right-0 bg-surface-container-lowest shadow-md transition-all duration-300">
+    <div class="flex justify-between items-center w-full">
+      <div class="flex items-center gap-8">
+        <a class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2" href="index.html">
+          <span class="material-symbols-outlined fill text-primary">eco</span> FreshCart
+        </a>
+        <div class="hidden md:flex space-x-6">
+          <a class="text-primary font-semibold border-b-2 border-primary pb-1" href="category.html">Groceries</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="category.html?type=seasonal">Seasonal</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="index.html#deals">Deals</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="category.html?type=dietary">Dietary</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="index.html#freshpass">Rewards</a>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <div class="relative hidden lg:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+          <input class="pl-10 pr-4 py-2 bg-surface-container-low rounded-full border border-outline-variant/50 focus:ring-2 focus:ring-primary w-64 text-body-md text-on-surface outline-none" placeholder="Search products..." type="text">
+        </div>
+        <button class="relative p-2 text-primary hover:bg-surface-variant rounded-full transition-transform active:scale-95" title="View Cart">
+          <span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+          <span class="cart-badge absolute -top-1 -right-1 bg-primary text-on-primary text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-surface-container-lowest">3</span>
+        </button>
+        <a href="checkout.html" class="p-2 text-primary hover:bg-surface-variant rounded-full transition-transform active:scale-95" title="Account">
+          <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow w-full max-w-container-max mx-auto px-gutter pb-section-gap">
+    
+    <!-- Breadcrumb -->
+    <div class="py-6 flex items-center text-label-md text-on-surface-variant space-x-2 text-sm">
+      <a class="hover:text-primary transition-colors" href="index.html">Home</a>
+      <span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+      <a class="hover:text-primary transition-colors" href="category.html">Groceries</a>
+      <span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+      <a class="hover:text-primary transition-colors" href="category.html">Produce</a>
+      <span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+      <span class="text-on-surface font-semibold">Organic Honeycrisp Apples</span>
+    </div>
+
+    <!-- Product Hero Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-16">
+      
+      <!-- Gallery (Spans 7 cols on large) -->
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <div class="w-full aspect-square md:aspect-[4/3] rounded-2xl overflow-hidden bg-surface-container relative shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] border border-outline-variant/30 flex items-center justify-center">
+          <img id="main-image" class="w-full h-full object-cover rounded-2xl transition-all duration-300" 
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3xI5Evor5Dns89FpyoK0M-ybbt21s0GHRCzpFdOxHc0KDN62uvQ1gdlw1KTesmGucdRuUtajvZqvK5qvynvt1j8s1o6nCI1oqyiBNcIJa_W7cjS0XZK2y3a8EN6VlL7QzxUnV0MgPkWbo24wRzTESJ203lSzN_bP0u5E5P637sIEQ_UxfRVbEoLjk3FI4zS6ebjneNr6fjMmE420a1K3Q-fHctXSCIs7iuqsJ-1Fv_RScOHSu2z_apA" 
+               alt="Organic Honeycrisp Apples">
+          
+          <!-- Badges -->
+          <div class="absolute top-4 left-4 flex flex-col gap-2">
+            <span class="bg-primary-container text-on-primary-container px-3.5 py-1 rounded-full font-label-sm text-xs font-bold shadow-sm inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-sm">eco</span> Organic
+            </span>
+            <span class="bg-secondary-container text-on-secondary-container px-3.5 py-1 rounded-full font-label-sm text-xs font-bold shadow-sm inline-flex items-center gap-1">
+              Local
+            </span>
+          </div>
+        </div>
+
+        <!-- Thumbnails -->
+        <div class="flex gap-4 overflow-x-auto hide-scrollbar py-2">
+          <!-- Thumb 1 -->
+          <button class="thumb-btn w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden border-2 border-primary cursor-pointer hover:opacity-90 transition-all shadow-sm"
+                  data-img="https://lh3.googleusercontent.com/aida-public/AB6AXuA3xI5Evor5Dns89FpyoK0M-ybbt21s0GHRCzpFdOxHc0KDN62uvQ1gdlw1KTesmGucdRuUtajvZqvK5qvynvt1j8s1o6nCI1oqyiBNcIJa_W7cjS0XZK2y3a8EN6VlL7QzxUnV0MgPkWbo24wRzTESJ203lSzN_bP0u5E5P637sIEQ_UxfRVbEoLjk3FI4zS6ebjneNr6fjMmE420a1K3Q-fHctXSCIs7iuqsJ-1Fv_RScOHSu2z_apA">
+            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAss5DrIBscd1HdCauRXI5rMpr5g-IhV9XYONgBbPpnReAo2LI6dwMVfwmA2NC74eZAA9I_OGSSfT7PrvxKx5s259IC575cvEP4Z41wXRAMj4xKsqQt4_xGh-S3WYj4_w-tKXHong0eNz-Hnd9OBMFnDJdQi4pXgRK81raLLPa-UaXjRYHqp2oFjkSN0FioCa4lxlgp9gL5ljjl9l95ToOmtnM7aM1iUmhpieeyj-5EuK5YMQt3xJedqQ" alt="Whole Apple">
+          </button>
+          
+          <!-- Thumb 2 -->
+          <button class="thumb-btn w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden border-2 border-transparent hover:border-outline-variant cursor-pointer hover:opacity-90 transition-all shadow-sm"
+                  data-img="https://lh3.googleusercontent.com/aida-public/AB6AXuCTN-yzOcLvY0PQ-ngCQD8AqT1t2tn441pkGNdnqK2mJnbFvhvGhb-kZ_SyGcG14yqHRVubCuwT_OXNY5gUfxy4QvlFCp4zRzAg49iEP678C-QIzpPlPRDCC3EuAg-0OGiMChm-FW8g2GX3PyTgdgjnuR_dpuZ1VXu7F6oCzMlJ8Kf6-weM6g665oobqurU5a2Un1QxFgd1zvhqzZ-HPK_j-kTgLoAhqiX_Z3taP9tjGmvFKC0wk3Sh7A">
+            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTN-yzOcLvY0PQ-ngCQD8AqT1t2tn441pkGNdnqK2mJnbFvhvGhb-kZ_SyGcG14yqHRVubCuwT_OXNY5gUfxy4QvlFCp4zRzAg49iEP678C-QIzpPlPRDCC3EuAg-0OGiMChm-FW8g2GX3PyTgdgjnuR_dpuZ1VXu7F6oCzMlJ8Kf6-weM6g665oobqurU5a2Un1QxFgd1zvhqzZ-HPK_j-kTgLoAhqiX_Z3taP9tjGmvFKC0wk3Sh7A" alt="Sliced Apple">
+          </button>
+          
+          <!-- Thumb 3 -->
+          <button class="thumb-btn w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden border-2 border-transparent hover:border-outline-variant cursor-pointer hover:opacity-90 transition-all shadow-sm"
+                  data-img="https://lh3.googleusercontent.com/aida-public/AB6AXuBOnjpoZRdzfJnJoZNGV3SKY3cSgu6uP-7Lk7Gh3-zrzgfjFmxUUmf2iCX4B3wGPi5spOb9S-822SPmn1XpNsqIoRT1UFZe-eJMem_VmpUOb2Tr4PStI7HFJRNc7kmCGWKJ2UsP11YGAO5UO8xWsEo2tuHM9OBb2LSFaH3g4cSYl-1dxiwVpUgwUnTzG0kfQs5c6fKrvnVFsY2EhpqN6AVmQnQpbgo6hV3JlDGldxvLEWngkWTgqaMgyw">
+            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOnjpoZRdzfJnJoZNGV3SKY3cSgu6uP-7Lk7Gh3-zrzgfjFmxUUmf2iCX4B3wGPi5spOb9S-822SPmn1XpNsqIoRT1UFZe-eJMem_VmpUOb2Tr4PStI7HFJRNc7kmCGWKJ2UsP11YGAO5UO8xWsEo2tuHM9OBb2LSFaH3g4cSYl-1dxiwVpUgwUnTzG0kfQs5c6fKrvnVFsY2EhpqN6AVmQnQpbgo6hV3JlDGldxvLEWngkWTgqaMgyw" alt="Close-up Apple skin">
+          </button>
+          
+          <!-- Thumb 4 -->
+          <button class="thumb-btn w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden border-2 border-transparent hover:border-outline-variant cursor-pointer hover:opacity-90 transition-all shadow-sm"
+                  data-img="https://lh3.googleusercontent.com/aida-public/AB6AXuB0DrwgkeC509Mf_WIey8omeL_RYHdoT1Ez25Yix5KYQdRUMYt_PZcGC8mu0zCEYsauo0arxPChiqAryolwf90D55pr2SETYFUVGe0jF-gvSgohEuherGs0rF4sdGdeLzQqEk8CI41a3A8yyAdxt6HNEzD-GBapb5GZMlogvufhzVykWbC_hvAyIIbJAfczgUCmIzZayaDTvg2tckqxNxnYme5Rrn1Rf4fIvTepM179YM7_SHKT2NRA5w">
+            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0DrwgkeC509Mf_WIey8omeL_RYHdoT1Ez25Yix5KYQdRUMYt_PZcGC8mu0zCEYsauo0arxPChiqAryolwf90D55pr2SETYFUVGe0jF-gvSgohEuherGs0rF4sdGdeLzQqEk8CI41a3A8yyAdxt6HNEzD-GBapb5GZMlogvufhzVykWbC_hvAyIIbJAfczgUCmIzZayaDTvg2tckqxNxnYme5Rrn1Rf4fIvTepM179YM7_SHKT2NRA5w" alt="Apples in basket">
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Info (Spans 5 cols on large) -->
+      <div class="lg:col-span-5 flex flex-col justify-start">
+        <div class="mb-6">
+          <h1 class="font-display-lg text-3xl md:text-4xl text-on-surface mb-2 font-bold leading-tight">Organic Honeycrisp Apples</h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant">Crisp, sweet, and locally sourced. Perfect for snacking or baking.</p>
+        </div>
+
+        <div class="mb-8 flex items-baseline gap-2">
+          <span class="font-headline-lg text-4xl text-primary font-bold">$2.99</span>
+          <span class="font-body-md text-body-md text-on-surface-variant font-medium">/ lb</span>
+        </div>
+
+        <!-- Quantity & Add to Cart -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-8 border-b border-outline-variant/40 pb-8">
+          <!-- Quantity Selector -->
+          <div class="flex items-center bg-surface-variant rounded-full p-1.5 h-12 w-32 justify-between">
+            <button id="qty-decrease" aria-label="Decrease quantity" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-95">
+              <span class="material-symbols-outlined text-sm">remove</span>
+            </button>
+            <span id="qty" class="font-label-md text-label-md text-on-surface w-8 text-center font-bold">1</span>
+            <button id="qty-increase" aria-label="Increase quantity" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-95">
+              <span class="material-symbols-outlined text-sm">add</span>
+            </button>
+          </div>
+
+          <!-- CTA Button -->
+          <button id="pdp-add-btn" class="flex-1 h-12 bg-primary text-on-primary rounded-full font-label-md font-bold flex items-center justify-center gap-2 hover:bg-surface-tint shadow-sm hover:shadow-md transition-all active:scale-98">
+            <span class="material-symbols-outlined fill">shopping_cart</span>
+            Add to Cart
+          </button>
+        </div>
+
+        <!-- Description Accordions -->
+        <div class="flex flex-col gap-4">
+          
+          <!-- Accordion 1: Description -->
+          <div class="accordion-item border border-outline-variant/40 rounded-2xl p-5 bg-surface-container-lowest shadow-[0_2px_10px_0_rgba(0,0,0,0.02)]">
+            <div class="accordion-header flex justify-between items-center cursor-pointer select-none">
+              <h3 class="font-headline-md text-lg text-on-surface font-semibold">Description</h3>
+              <span class="accordion-icon material-symbols-outlined text-outline">expand_less</span>
+            </div>
+            <div class="accordion-content font-body-md text-on-surface-variant mt-3 text-sm leading-relaxed">
+              Our organic Honeycrisp apples are carefully hand-picked from local family farms. Known for their explosive crunch and perfect balance of sweet and tart flavors, these apples are an ideal healthy snack. Grown without synthetic pesticides, they are as good for the earth as they are for you.
+            </div>
+          </div>
+
+          <!-- Accordion 2: Nutrition Facts -->
+          <div class="accordion-item border border-outline-variant/40 rounded-2xl p-5 bg-surface-container-lowest">
+            <div class="accordion-header flex justify-between items-center cursor-pointer select-none">
+              <h3 class="font-headline-md text-lg text-on-surface font-semibold">Nutrition Facts</h3>
+              <span class="accordion-icon material-symbols-outlined text-outline">expand_more</span>
+            </div>
+            <div class="accordion-content font-body-md text-on-surface-variant mt-3 text-sm leading-relaxed hidden">
+              <ul class="space-y-1.5 pt-2 border-t border-outline-variant/20">
+                <li class="flex justify-between"><span>Serving Size:</span> <span class="font-semibold text-on-surface">1 medium apple (182g)</span></li>
+                <li class="flex justify-between"><span>Calories:</span> <span class="font-semibold text-on-surface">95</span></li>
+                <li class="flex justify-between"><span>Total Carbohydrates:</span> <span class="font-semibold text-on-surface">25g</span></li>
+                <li class="flex justify-between"><span>Dietary Fiber:</span> <span class="font-semibold text-on-surface">4.4g</span></li>
+                <li class="flex justify-between"><span>Sugars:</span> <span class="font-semibold text-on-surface">19g</span></li>
+                <li class="flex justify-between"><span>Vitamin C:</span> <span class="font-semibold text-on-surface">14% DV</span></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products ("Pairs Well With") -->
+    <div class="mb-section-gap">
+      <div class="flex justify-between items-end mb-8">
+        <div>
+          <h2 class="font-headline-lg text-2xl md:text-3xl text-on-surface font-bold">Pairs Well With</h2>
+          <p class="text-on-surface-variant text-sm mt-1">Curated pairings for your Honeycrisp apples.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors text-on-surface" title="Previous">
+            <span class="material-symbols-outlined text-sm">arrow_back</span>
+          </button>
+          <button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors text-on-surface" title="Next">
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex overflow-x-auto hide-scrollbar gap-6 pb-4">
+        
+        <!-- Product Card 1: Almond Butter -->
+        <div class="w-64 flex-shrink-0 bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] border border-outline-variant/30 group hover:shadow-[0_8px_30px_0_rgba(0,0,0,0.1)] transition-all duration-300">
+          <div class="h-48 w-full bg-surface-container-low relative overflow-hidden">
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDpeMUWZVfyH_ySWigwodX_jIGLTV3arl9r3OPmcGjWnIxC_Po8MldmPpoje1uxYAzuJIEbfuMnJpcnYafYB0ZVCGB-v0hgfghEFD_dfrYbx5m5um84w-4r1wjk4tBS297V3ZQRvtNhlWIaBRVoW8-LyiqqXtM_HT8jjiT-zRqyi8biqmJBAdY0V1qaNtxKVL5PFutxef8m5RPqqSXtDztA9EHEfW256RJ6TfEU4xZ1oRiDKj9Ht8vTA" 
+                 alt="Organic Almond Butter">
+            <button onclick="window.cartManager.addItem('almond-butter', 1)" class="absolute bottom-3 right-3 w-10 h-10 bg-surface-container-lowest rounded-full flex items-center justify-center shadow-md text-primary hover:bg-primary hover:text-on-primary transition-colors active:scale-95" title="Add to Cart">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-label-md text-sm font-semibold text-on-surface truncate">Organic Almond Butter</h3>
+            <p class="font-body-md text-xs text-on-surface-variant mt-1 mb-2">16 oz Jar</p>
+            <div class="font-headline-md text-base text-primary font-bold">$9.49</div>
+          </div>
+        </div>
+
+        <!-- Product Card 2: Sharp Cheddar -->
+        <div class="w-64 flex-shrink-0 bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] border border-outline-variant/30 group hover:shadow-[0_8px_30px_0_rgba(0,0,0,0.1)] transition-all duration-300">
+          <div class="h-48 w-full bg-surface-container-low relative overflow-hidden">
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9EgNPjjI_0h9hNrB9vXfQ5BT50AbYY_9ARXsCxtgzhzXHwngh3nxAgixDeU8Q28SzRuZC_uvwxNXeHSbf8CPh9gY4iuv4x_xN75miYb6LGYEcLIe7LGKDkLadvvftP4oTw_260xPpGj9DgmjkpSkMSd7QxUWfQCoW5RNfObIpVtBA_9wBLgUbFqi4GCjwqadR3ZSzRukL7oTS3j6Yzqw5EY16GD1Dm-iXPax5FSi8SrwI4yLzcar-0g" 
+                 alt="Aged Sharp Cheddar">
+            <button onclick="window.cartManager.addItem('cheddar', 1)" class="absolute bottom-3 right-3 w-10 h-10 bg-surface-container-lowest rounded-full flex items-center justify-center shadow-md text-primary hover:bg-primary hover:text-on-primary transition-colors active:scale-95" title="Add to Cart">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-label-md text-sm font-semibold text-on-surface truncate">Aged Sharp Cheddar</h3>
+            <p class="font-body-md text-xs text-on-surface-variant mt-1 mb-2">8 oz Block</p>
+            <div class="font-headline-md text-base text-primary font-bold">$6.99</div>
+          </div>
+        </div>
+
+        <!-- Product Card 3: Green Grapes -->
+        <div class="w-64 flex-shrink-0 bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] border border-outline-variant/30 group hover:shadow-[0_8px_30px_0_rgba(0,0,0,0.1)] transition-all duration-300">
+          <div class="h-48 w-full bg-surface-container-low relative overflow-hidden">
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6sH2S01cldL9Tum13ozYsC7TQxi-SQ-nldYQyOYqMZN7bK5jKqVrX4i6kuf4jBo56WncaGQX4RuAux7D7cLNPbEgHRTdTQ8LZiCGgT86LobS1zm3DaWQ06pTqKAZIhQ7pCXbVEBOcTkeYpcSHUHk-hSbr-N7KuhmSPitrbly2OiKcWDT6i2TF4ng1CArMJrNbzBLdBOG2i6JOU0jOpIZoe92oBKnLsES9ynpKBjBagElmSXpLAqb5tQ" 
+                 alt="Organic Green Grapes">
+            <button onclick="window.cartManager.addItem('grapes', 1)" class="absolute bottom-3 right-3 w-10 h-10 bg-surface-container-lowest rounded-full flex items-center justify-center shadow-md text-primary hover:bg-primary hover:text-on-primary transition-colors active:scale-95" title="Add to Cart">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-label-md text-sm font-semibold text-on-surface truncate">Organic Green Grapes</h3>
+            <p class="font-body-md text-xs text-on-surface-variant mt-1 mb-2">1 lb Bag</p>
+            <div class="font-headline-md text-base text-primary font-bold">$4.99</div>
+          </div>
+        </div>
+
+        <!-- Product Card 4: Artisanal Water Crackers -->
+        <div class="w-64 flex-shrink-0 bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] border border-outline-variant/30 group hover:shadow-[0_8px_30px_0_rgba(0,0,0,0.1)] transition-all duration-300">
+          <div class="h-48 w-full bg-surface-container-low relative overflow-hidden">
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1PZ35bI7Ahd9gS2NuZKZ1mYikmumFwks8jhcCn09hi3LbZWPHrRqlBdAxVO7yrml7828eveF4Dtal0FL_8zbScq84_457L3SqBERM63pt6VWpEZAJy5-ugVYao-YtMU9tYoY8YyhqvGAhviFsQiN07PRK1INTumxY9frVUsmxOjhXz5qG5EnRHfk3vG4peRzZ-wEZ7mk1B_xSz6rGnNTQKZrFZpsur0xJHsNN5bZGIhmb_D2L_QbK3A" 
+                 alt="Artisanal Water Crackers">
+            <button onclick="window.cartManager.addItem('crackers', 1)" class="absolute bottom-3 right-3 w-10 h-10 bg-surface-container-lowest rounded-full flex items-center justify-center shadow-md text-primary hover:bg-primary hover:text-on-primary transition-colors active:scale-95" title="Add to Cart">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-label-md text-sm font-semibold text-on-surface truncate">Artisanal Water Crackers</h3>
+            <p class="font-body-md text-xs text-on-surface-variant mt-1 mb-2">6 oz Box</p>
+            <div class="font-headline-md text-base text-primary font-bold">$3.49</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full py-12 px-gutter flex flex-col md:flex-row justify-between max-w-container-max mx-auto bg-surface-container-low border-t border-outline-variant/40 mt-auto">
+    <div class="mb-6 md:mb-0 flex flex-col items-start gap-2">
+      <div class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2">
+        <span class="material-symbols-outlined fill text-primary">eco</span> FreshCart
+      </div>
+      <p class="text-on-surface-variant font-body-md text-sm">© 2024 FreshCart Marketplace. All rights reserved.</p>
+    </div>
+    <div class="flex flex-wrap gap-6 md:gap-8 items-center text-sm">
+      <a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">About Us</a>
+      <a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Customer Support</a>
+      <a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Privacy Policy</a>
+      <a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Shipping Info</a>
+      <a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Careers</a>
+      <a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Newsletter</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
